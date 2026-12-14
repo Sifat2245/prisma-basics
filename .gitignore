@@ -4,3 +4,7 @@ dist
 build
 coverage
 .DB_Store
+/generated/prisma
+.agents
+.claude
+.windsurf
