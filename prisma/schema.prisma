@@ -17,9 +17,18 @@ model User {
   id Int @id @default(autoincrement())
   email String @unique
   name String?
+  role Role @default(STUDENT)
   posts Post[]
+  profile Profile?
 }
 
+model Profile {
+  id Int @id @default(autoincrement())
+  bio String?
+  dateOfBirth DateTime?
+  userId Int @unique
+  user User @relation(fields: [userId], references: [id])
+}
 
 model Post {
   id Int @id @default(autoincrement())
@@ -28,4 +37,10 @@ model Post {
   published Boolean @default(false)
   author User @relation(fields: [authorId], references: [id])
   authorId Int
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+  TEACHER
 }
